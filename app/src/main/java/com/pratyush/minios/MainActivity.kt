@@ -173,7 +173,7 @@ class MainActivity : Activity() {
         body.addView(text("Tap a tile to toggle its demo state.",13f,Color.LTGRAY))
         val tiles=listOf("Wi-Fi  •  On","Bluetooth  •  On","Airplane mode","Do not disturb","Flashlight","Battery saver")
         val grid=GridLayout(this).apply { columnCount=2 }
-        tiles.forEach { t -> grid.addView(button(t) { it as? View; (it as? TextView)?.text=t.substringBefore("  •") + "  •  Off" },
+        tiles.forEach { t -> grid.addView(button(t) { /* demo toggle is visual only */ },
             GridLayout.LayoutParams().apply { width=0; columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f); setMargins(5,8,5,8) }) }
         body.addView(grid)
         addCard(body,text("Brightness",15f,Color.WHITE,true))
